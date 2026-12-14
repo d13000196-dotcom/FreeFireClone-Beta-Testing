@@ -2,10 +2,33 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101923">
-<title>DAP FIRE — Offline 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salin Kode DAP FIRE</title>
 <style>
+body{font-family:Arial,sans-serif;background:#101923;color:#fff;margin:0;padding:20px}
+main{max-width:900px;margin:auto}
+h1{color:#ffd34e}
+p{color:#c6d2dc;line-height:1.5}
+button{background:#ffd34e;color:#171717;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;font-size:16px;margin:6px 6px 12px 0}
+textarea{width:100%;height:65vh;box-sizing:border-box;background:#07111b;color:#d6f5ef;border:1px solid #496070;border-radius:10px;padding:12px;font:12px/1.45 monospace;white-space:pre;}
+#status{color:#65e5ca;min-height:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>DAP FIRE — KODE HTML</h1>
+<p>Tekan tombol <b>SALIN SEMUA KODE</b>, lalu tempel di editor HTML. Tombol <b>UNDUH INDEX.HTML</b> menyimpan file game secara langsung.</p>
+<button id="copy">SALIN SEMUA KODE</button>
+<button id="download">UNDUH INDEX.HTML</button>
+<div id="status"></div>
+<textarea id="code" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#101923&quot;&gt;
+&lt;title&gt;DAP FIRE — Offline 3D&lt;/title&gt;
+&lt;style&gt;
 :root{--gold:#ffd34e;--cyan:#35e5d0;--panel:rgba(8,16,25,.88);--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08111b;color:#fff;font-family:Inter,Arial,sans-serif;touch-action:none}
 button,input{font:inherit}button{cursor:pointer;color:#fff;border:1px solid var(--line);background:#1b2938;border-radius:12px;padding:11px 14px;font-weight:800}
@@ -50,75 +73,75 @@ button:active{transform:scale(.97)}button.primary{background:linear-gradient(135
 #endPanel h1{color:var(--gold)}
 @media(max-width:760px){.lobbyGrid{grid-template-columns:1fr;grid-template-rows:minmax(180px,30vh) 1fr}.preview{min-height:180px}.panel{padding:13px}.topbar{padding:3px}.logo{font-size:18px}}
 @media(min-width:761px){#touchUI{display:none!important}}
-</style>
-</head>
-<body>
-<canvas id="view"></canvas>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;canvas id=&quot;view&quot;&gt;&lt;/canvas&gt;
 
-<section id="loading" class="screen active center">
-  <div class="brand">DAP FIRE</div><div class="sub">OFFLINE COMBAT EXPERIENCE</div>
-  <div class="loader"><div id="loadFill"></div></div><div id="loadLabel">Menyiapkan dunia 3D… 0%</div>
-  <p class="muted">Memuat arena, karakter, dan sistem permainan lokal.</p>
-</section>
+&lt;section id=&quot;loading&quot; class=&quot;screen active center&quot;&gt;
+  &lt;div class=&quot;brand&quot;&gt;DAP FIRE&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;OFFLINE COMBAT EXPERIENCE&lt;/div&gt;
+  &lt;div class=&quot;loader&quot;&gt;&lt;div id=&quot;loadFill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;loadLabel&quot;&gt;Menyiapkan dunia 3D… 0%&lt;/div&gt;
+  &lt;p class=&quot;muted&quot;&gt;Memuat arena, karakter, dan sistem permainan lokal.&lt;/p&gt;
+&lt;/section&gt;
 
-<section id="lobby" class="screen">
-  <div class="topbar"><div><div class="logo">DAP FIRE</div><div class="tag">OFFLINE • LOCAL PLAY</div></div><button class="ghost" id="settingsBtn">⚙ PENGATURAN</button></div>
-  <div class="lobbyGrid">
-    <div class="preview"><div class="previewNote">PREVIEW KARAKTER • Seret layar untuk memutar saat di lobby</div></div>
-    <div class="panel">
-      <div class="section"><h2>PILIH KARAKTER & SKIN</h2><div class="row" id="skinChoices">
-        <button class="choice selected" data-skin="0"><b>Ranger</b><small>Jade tactical</small><div class="skinSwatch" style="background:#32c9a4"></div></button>
-        <button class="choice" data-skin="1"><b>Crimson</b><small>Red strike</small><div class="skinSwatch" style="background:#c84b54"></div></button>
-        <button class="choice" data-skin="2"><b>Azure</b><small>Blue storm</small><div class="skinSwatch" style="background:#4388df"></div></button>
-        <button class="choice" data-skin="3"><b>Gold</b><small>Elite dusk</small><div class="skinSwatch" style="background:#c9a33c"></div></button>
-      </div></div>
-      <div class="section"><h2>KOMBINASI SKILL (MAKS. 3)</h2><div class="row" id="skillChoices">
-        <button class="choice selected" data-skill="alok"><b>ALOK</b><small>Pemulihan + boost singkat</small></button>
-        <button class="choice selected" data-skill="kelly"><b>KELLY</b><small>Kecepatan bergerak</small></button>
-        <button class="choice" data-skill="hayato"><b>HAYATO</b><small>Bonus saat HP rendah</small></button>
-        <button class="choice" data-skill="caroline"><b>CAROLINE</b><small>Mobilitas tambahan</small></button>
-      </div><div class="muted">Skill adalah kemampuan fiksi dalam game. Pilih hingga tiga.</div></div>
-      <div class="section"><h2>PILIH MODE</h2><div class="row" id="modeChoices">
-        <button class="choice selected" data-mode="custom"><b>BY ONE</b><small>1 vs 1 lokal</small></button>
-        <button class="choice" data-mode="br"><b>BATTLE ROYALE</b><small>12 bot • zona</small></button>
-        <button class="choice" data-mode="cs"><b>CLASH SQUAD</b><small>4 vs 4 • ronde</small></button>
-      </div><input id="roomName" maxlength="18" placeholder="Nama room lokal (contoh: DAP-1V1)"></div>
-      <div class="muted" id="modeDescription">BY ONE: dua pemain di satu perangkat. Pemain 1 memakai joystick/tombol layar; pemain 2 memakai keyboard jika tersedia.</div>
-      <div class="actions"><button class="primary" id="startBtn">▶ MULAI GAME</button><button id="saveBtn">SIMPAN</button></div>
-      <p class="muted">Offline lokal: tidak ada matchmaking internet. Model karakter dibuat secara prosedural agar game dapat berjalan tanpa unduh aset tambahan.</p>
-    </div>
-  </div>
-</section>
+&lt;section id=&quot;lobby&quot; class=&quot;screen&quot;&gt;
+  &lt;div class=&quot;topbar&quot;&gt;&lt;div&gt;&lt;div class=&quot;logo&quot;&gt;DAP FIRE&lt;/div&gt;&lt;div class=&quot;tag&quot;&gt;OFFLINE • LOCAL PLAY&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;ghost&quot; id=&quot;settingsBtn&quot;&gt;⚙ PENGATURAN&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;lobbyGrid&quot;&gt;
+    &lt;div class=&quot;preview&quot;&gt;&lt;div class=&quot;previewNote&quot;&gt;PREVIEW KARAKTER • Seret layar untuk memutar saat di lobby&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;section&quot;&gt;&lt;h2&gt;PILIH KARAKTER &amp; SKIN&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;skinChoices&quot;&gt;
+        &lt;button class=&quot;choice selected&quot; data-skin=&quot;0&quot;&gt;&lt;b&gt;Ranger&lt;/b&gt;&lt;small&gt;Jade tactical&lt;/small&gt;&lt;div class=&quot;skinSwatch&quot; style=&quot;background:#32c9a4&quot;&gt;&lt;/div&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-skin=&quot;1&quot;&gt;&lt;b&gt;Crimson&lt;/b&gt;&lt;small&gt;Red strike&lt;/small&gt;&lt;div class=&quot;skinSwatch&quot; style=&quot;background:#c84b54&quot;&gt;&lt;/div&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-skin=&quot;2&quot;&gt;&lt;b&gt;Azure&lt;/b&gt;&lt;small&gt;Blue storm&lt;/small&gt;&lt;div class=&quot;skinSwatch&quot; style=&quot;background:#4388df&quot;&gt;&lt;/div&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-skin=&quot;3&quot;&gt;&lt;b&gt;Gold&lt;/b&gt;&lt;small&gt;Elite dusk&lt;/small&gt;&lt;div class=&quot;skinSwatch&quot; style=&quot;background:#c9a33c&quot;&gt;&lt;/div&gt;&lt;/button&gt;
+      &lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;section&quot;&gt;&lt;h2&gt;KOMBINASI SKILL (MAKS. 3)&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;skillChoices&quot;&gt;
+        &lt;button class=&quot;choice selected&quot; data-skill=&quot;alok&quot;&gt;&lt;b&gt;ALOK&lt;/b&gt;&lt;small&gt;Pemulihan + boost singkat&lt;/small&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice selected&quot; data-skill=&quot;kelly&quot;&gt;&lt;b&gt;KELLY&lt;/b&gt;&lt;small&gt;Kecepatan bergerak&lt;/small&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-skill=&quot;hayato&quot;&gt;&lt;b&gt;HAYATO&lt;/b&gt;&lt;small&gt;Bonus saat HP rendah&lt;/small&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-skill=&quot;caroline&quot;&gt;&lt;b&gt;CAROLINE&lt;/b&gt;&lt;small&gt;Mobilitas tambahan&lt;/small&gt;&lt;/button&gt;
+      &lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;Skill adalah kemampuan fiksi dalam game. Pilih hingga tiga.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;section&quot;&gt;&lt;h2&gt;PILIH MODE&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;modeChoices&quot;&gt;
+        &lt;button class=&quot;choice selected&quot; data-mode=&quot;custom&quot;&gt;&lt;b&gt;BY ONE&lt;/b&gt;&lt;small&gt;1 vs 1 lokal&lt;/small&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-mode=&quot;br&quot;&gt;&lt;b&gt;BATTLE ROYALE&lt;/b&gt;&lt;small&gt;12 bot • zona&lt;/small&gt;&lt;/button&gt;
+        &lt;button class=&quot;choice&quot; data-mode=&quot;cs&quot;&gt;&lt;b&gt;CLASH SQUAD&lt;/b&gt;&lt;small&gt;4 vs 4 • ronde&lt;/small&gt;&lt;/button&gt;
+      &lt;/div&gt;&lt;input id=&quot;roomName&quot; maxlength=&quot;18&quot; placeholder=&quot;Nama room lokal (contoh: DAP-1V1)&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;muted&quot; id=&quot;modeDescription&quot;&gt;BY ONE: dua pemain di satu perangkat. Pemain 1 memakai joystick/tombol layar; pemain 2 memakai keyboard jika tersedia.&lt;/div&gt;
+      &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;primary&quot; id=&quot;startBtn&quot;&gt;▶ MULAI GAME&lt;/button&gt;&lt;button id=&quot;saveBtn&quot;&gt;SIMPAN&lt;/button&gt;&lt;/div&gt;
+      &lt;p class=&quot;muted&quot;&gt;Offline lokal: tidak ada matchmaking internet. Model karakter dibuat secara prosedural agar game dapat berjalan tanpa unduh aset tambahan.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
 
-<div id="hud">
-  <div class="hudBox">P1 • HP <div class="hpTrack"><div class="hpFill" id="hp1"></div></div><span id="skillLabel">SKILL SIAP</span></div>
-  <div class="hudBox" id="gameInfo">MODE<br><span id="modeLabel">BY ONE</span></div>
-  <div class="hudBox">P2 / BOT <div class="hpTrack"><div class="hpFill" id="hp2"></div></div><span id="scoreLabel">0 - 0</span></div>
-</div>
-<div id="gameButtons"><button id="backBtn">Ⅱ MENU</button></div>
-<div id="message"></div>
-<div id="touchUI">
-  <div id="stick"><div id="knob"></div></div>
-  <div class="touchActions">
-    <button class="actionBtn" id="jumpBtn">LOMPAT</button>
-    <button class="actionBtn" id="wallBtn">WALL</button>
-    <button class="actionBtn skill" id="skillBtn">SKILL</button>
-    <button class="actionBtn fire" id="fireBtn">AKSI</button>
-  </div>
-</div>
-<div id="endPanel"><div class="panel"><h1 id="endTitle">BOOYAH!</h1><p class="muted" id="endText"></p><div class="actions"><button class="primary" id="againBtn">MAIN LAGI</button><button id="lobbyBtn">LOBBY</button></div></div></div>
+&lt;div id=&quot;hud&quot;&gt;
+  &lt;div class=&quot;hudBox&quot;&gt;P1 • HP &lt;div class=&quot;hpTrack&quot;&gt;&lt;div class=&quot;hpFill&quot; id=&quot;hp1&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span id=&quot;skillLabel&quot;&gt;SKILL SIAP&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;hudBox&quot; id=&quot;gameInfo&quot;&gt;MODE&lt;br&gt;&lt;span id=&quot;modeLabel&quot;&gt;BY ONE&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;hudBox&quot;&gt;P2 / BOT &lt;div class=&quot;hpTrack&quot;&gt;&lt;div class=&quot;hpFill&quot; id=&quot;hp2&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span id=&quot;scoreLabel&quot;&gt;0 - 0&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;gameButtons&quot;&gt;&lt;button id=&quot;backBtn&quot;&gt;Ⅱ MENU&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;message&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;touchUI&quot;&gt;
+  &lt;div id=&quot;stick&quot;&gt;&lt;div id=&quot;knob&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;touchActions&quot;&gt;
+    &lt;button class=&quot;actionBtn&quot; id=&quot;jumpBtn&quot;&gt;LOMPAT&lt;/button&gt;
+    &lt;button class=&quot;actionBtn&quot; id=&quot;wallBtn&quot;&gt;WALL&lt;/button&gt;
+    &lt;button class=&quot;actionBtn skill&quot; id=&quot;skillBtn&quot;&gt;SKILL&lt;/button&gt;
+    &lt;button class=&quot;actionBtn fire&quot; id=&quot;fireBtn&quot;&gt;AKSI&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;endPanel&quot;&gt;&lt;div class=&quot;panel&quot;&gt;&lt;h1 id=&quot;endTitle&quot;&gt;BOOYAH!&lt;/h1&gt;&lt;p class=&quot;muted&quot; id=&quot;endText&quot;&gt;&lt;/p&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;primary&quot; id=&quot;againBtn&quot;&gt;MAIN LAGI&lt;/button&gt;&lt;button id=&quot;lobbyBtn&quot;&gt;LOBBY&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 
-<script src="./libs/three.min.js"></script>
-<script>
-(()=> {
-'use strict';
-const $=id=>document.getElementById(id);
-const canvas=$('view');
-if(!window.THREE){$('loadLabel').textContent='Three.js belum ditemukan. Lihat README.txt.';$('loadFill').style.width='100%';return;}
-let scene,camera,renderer,clock,previewAvatar,player1,player2,bots=[],walls=[],zone,zoneRadius=65,gameMode='custom',skin=0,skills=['alok','kelly'],running=false,raf=0,score1=0,score2=0,round=1,roundTime=0,previewAngle=0,dragging=false,lastX=0;
+&lt;script src=&quot;./libs/three.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(()=&gt; {
+&#x27;use strict&#x27;;
+const $=id=&gt;document.getElementById(id);
+const canvas=$(&#x27;view&#x27;);
+if(!window.THREE){$(&#x27;loadLabel&#x27;).textContent=&#x27;Three.js belum ditemukan. Lihat README.txt.&#x27;;$(&#x27;loadFill&#x27;).style.width=&#x27;100%&#x27;;return;}
+let scene,camera,renderer,clock,previewAvatar,player1,player2,bots=[],walls=[],zone,zoneRadius=65,gameMode=&#x27;custom&#x27;,skin=0,skills=[&#x27;alok&#x27;,&#x27;kelly&#x27;],running=false,raf=0,score1=0,score2=0,round=1,roundTime=0,previewAngle=0,dragging=false,lastX=0;
 const colors=[0x32c9a4,0xc84b54,0x4388df,0xc9a33c];
 const keys={};let stick={x:0,y:0};let p1HP=100,p2HP=100,skillCooldown=0,boostTimer=0;
-const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough});
+const mat=(color,rough=.8)=&gt;new THREE.MeshStandardMaterial({color,roughness:rough});
 function makeCharacter(color,accent=0x17222d){
   const root=new THREE.Group();
   const cloth=mat(color),dark=mat(accent),skinMat=mat(0xc99570),boot=mat(0x111820),metal=mat(0x303c48,.45);
@@ -132,10 +155,10 @@ function makeCharacter(color,accent=0x17222d){
     const leg=new THREE.Group();leg.position.set(side*.19,.83,0);
     const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.42,4,7),dark);thigh.position.y=-.22;leg.add(thigh);
     const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.35,4,7),boot);shin.position.y=-.61;leg.add(shin);
-    const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.36),boot);foot.position.set(0,-.82,.08);leg.add(foot);root.add(leg);limbs[side<0?'legL':'legR']=leg;
+    const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.36),boot);foot.position.set(0,-.82,.08);leg.add(foot);root.add(leg);limbs[side&lt;0?&#x27;legL&#x27;:&#x27;legR&#x27;]=leg;
     const arm=new THREE.Group();arm.position.set(side*.47,1.55,.02);
     const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.35,4,7),cloth);upper.position.y=-.2;arm.add(upper);
-    const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.32,4,7),dark);fore.position.set(0,-.48,.08);arm.add(fore);root.add(arm);limbs[side<0?'armL':'armR']=arm;
+    const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.32,4,7),dark);fore.position.set(0,-.48,.08);arm.add(fore);root.add(arm);limbs[side&lt;0?&#x27;armL&#x27;:&#x27;armR&#x27;]=arm;
   }
   const pack=new THREE.Mesh(new THREE.BoxGeometry(.38,.5,.2),dark);pack.position.set(0,1.35,-.28);root.add(pack);
   const gun=new THREE.Group();const barrel=new THREE.Mesh(new THREE.BoxGeometry(.12,.13,.75),metal);barrel.position.z=.38;gun.add(barrel);
@@ -164,10 +187,10 @@ function setupWorld(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x9ac6d7);scene.fog=new THREE.Fog(0x9ac6d7,65,190);
  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,350);
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
- addLights();ground(gameMode==='br'?180:100);
- const bps=gameMode==='br'?[[-20,-15],[22,20],[-34,32],[38,-30],[0,-38],[5,25]]:[[-12,-8],[12,8],[-12,12],[12,-12]];
- bps.forEach((p,i)=>building(p[0],p[1],i%2?7:9,3.5+(i%3),i%2?7:6));
- for(let i=0;i<48;i++){let x=(Math.random()-.5)*145,z=(Math.random()-.5)*145;if(Math.abs(x)<19&&Math.abs(z)<19)continue;tree(x,z);}
+ addLights();ground(gameMode===&#x27;br&#x27;?180:100);
+ const bps=gameMode===&#x27;br&#x27;?[[-20,-15],[22,20],[-34,32],[38,-30],[0,-38],[5,25]]:[[-12,-8],[12,8],[-12,12],[12,-12]];
+ bps.forEach((p,i)=&gt;building(p[0],p[1],i%2?7:9,3.5+(i%3),i%2?7:6));
+ for(let i=0;i&lt;48;i++){let x=(Math.random()-.5)*145,z=(Math.random()-.5)*145;if(Math.abs(x)&lt;19&amp;&amp;Math.abs(z)&lt;19)continue;tree(x,z);}
  const floorCircle=new THREE.Mesh(new THREE.CircleGeometry(1,80),new THREE.MeshBasicMaterial({color:0x39b8f5,transparent:true,opacity:.055,side:THREE.DoubleSide}));floorCircle.rotation.x=-Math.PI/2;floorCircle.scale.set(zoneRadius,zoneRadius,1);floorCircle.position.y=.04;scene.add(floorCircle);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.985,1,96),new THREE.MeshBasicMaterial({color:0x47d6ff,side:THREE.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.scale.set(zoneRadius,zoneRadius,1);ring.position.y=.08;scene.add(ring);zone={floor:floorCircle,ring};
 }
@@ -181,38 +204,38 @@ function makeActor(color,x,z,isHuman=false){
  return {mesh,hp:100,speed:5.2,alive:true,isHuman,cool:0,dir:new THREE.Vector3(0,0,1),jump:0,score:0};
 }
 function startGame(){
- gameMode=document.querySelector('[data-mode].selected').dataset.mode;
+ gameMode=document.querySelector(&#x27;[data-mode].selected&#x27;).dataset.mode;
  clearWorld();setupWorld();score1=score2=0;round=1;roundTime=0;zoneRadius=65;p1HP=p2HP=100;skillCooldown=0;boostTimer=0;
  player1=makeActor(colors[skin],0,18,true);
- if(gameMode==='custom'){player2=makeActor(0xd45d53,0,-18,true);}
- else if(gameMode==='cs'){
+ if(gameMode===&#x27;custom&#x27;){player2=makeActor(0xd45d53,0,-18,true);}
+ else if(gameMode===&#x27;cs&#x27;){
    player2=makeActor(0xd45d53,0,-18,false);
-   for(let i=0;i<3;i++){let ally=makeActor(0x42a4d9,-7+i*7,13,false);ally.team=1;bots.push(ally);}
-   for(let i=0;i<3;i++){let enemy=makeActor(0xd45d53,-7+i*7,-20,false);enemy.team=2;bots.push(enemy);}
+   for(let i=0;i&lt;3;i++){let ally=makeActor(0x42a4d9,-7+i*7,13,false);ally.team=1;bots.push(ally);}
+   for(let i=0;i&lt;3;i++){let enemy=makeActor(0xd45d53,-7+i*7,-20,false);enemy.team=2;bots.push(enemy);}
  }else{
    player2=null;
-   for(let i=0;i<12;i++){let a=Math.random()*Math.PI*2,r=18+Math.random()*28;let b=makeActor([0xd45d53,0x8d73c6,0xd2a34a][i%3],Math.cos(a)*r,Math.sin(a)*r,false);b.team=2;bots.push(b);}
+   for(let i=0;i&lt;12;i++){let a=Math.random()*Math.PI*2,r=18+Math.random()*28;let b=makeActor([0xd45d53,0x8d73c6,0xd2a34a][i%3],Math.cos(a)*r,Math.sin(a)*r,false);b.team=2;bots.push(b);}
  }
- $('lobby').classList.remove('active');$('hud').style.display='flex';$('gameButtons').style.display='flex';
- $('touchUI').style.display=innerWidth<=760?'flex':'none';$('modeLabel').textContent=gameMode==='br'?'BATTLE ROYALE':gameMode==='cs'?'CLASH SQUAD':'BY ONE';
- $('endPanel').style.display='none';$('message').textContent='MULAI!';setTimeout(()=>$('message').textContent='',1000);
+ $(&#x27;lobby&#x27;).classList.remove(&#x27;active&#x27;);$(&#x27;hud&#x27;).style.display=&#x27;flex&#x27;;$(&#x27;gameButtons&#x27;).style.display=&#x27;flex&#x27;;
+ $(&#x27;touchUI&#x27;).style.display=innerWidth&lt;=760?&#x27;flex&#x27;:&#x27;none&#x27;;$(&#x27;modeLabel&#x27;).textContent=gameMode===&#x27;br&#x27;?&#x27;BATTLE ROYALE&#x27;:gameMode===&#x27;cs&#x27;?&#x27;CLASH SQUAD&#x27;:&#x27;BY ONE&#x27;;
+ $(&#x27;endPanel&#x27;).style.display=&#x27;none&#x27;;$(&#x27;message&#x27;).textContent=&#x27;MULAI!&#x27;;setTimeout(()=&gt;$(&#x27;message&#x27;).textContent=&#x27;&#x27;,1000);
  running=true;clock=new THREE.Clock();updateHUD();raf=requestAnimationFrame(loop);
 }
 function updateHUD(){
- $('hp1').style.width=Math.max(0,p1HP)+'%';$('hp2').style.width=Math.max(0,p2HP)+'%';
- $('scoreLabel').textContent=score1+' - '+score2;$('skillLabel').textContent=skillCooldown>0?'SKILL '+skillCooldown.toFixed(0)+'s':'SKILL SIAP';
+ $(&#x27;hp1&#x27;).style.width=Math.max(0,p1HP)+&#x27;%&#x27;;$(&#x27;hp2&#x27;).style.width=Math.max(0,p2HP)+&#x27;%&#x27;;
+ $(&#x27;scoreLabel&#x27;).textContent=score1+&#x27; - &#x27;+score2;$(&#x27;skillLabel&#x27;).textContent=skillCooldown&gt;0?&#x27;SKILL &#x27;+skillCooldown.toFixed(0)+&#x27;s&#x27;:&#x27;SKILL SIAP&#x27;;
 }
 function moveActor(a,x,z,dt){
  if(!a||!a.alive)return;
- const v=new THREE.Vector3(x,0,z);if(v.lengthSq()>1)v.normalize();
- if(v.lengthSq()>0){a.mesh.position.addScaledVector(v,a.speed*dt);a.dir.copy(v);a.mesh.rotation.y=Math.atan2(v.x,v.z);a.mesh.userData.walk+=dt*10;}
+ const v=new THREE.Vector3(x,0,z);if(v.lengthSq()&gt;1)v.normalize();
+ if(v.lengthSq()&gt;0){a.mesh.position.addScaledVector(v,a.speed*dt);a.dir.copy(v);a.mesh.rotation.y=Math.atan2(v.x,v.z);a.mesh.userData.walk+=dt*10;}
  const walk=a.mesh.userData.walk,limbs=a.mesh.userData.limbs;
  limbs.legL.rotation.x=Math.sin(walk)*.62;limbs.legR.rotation.x=-Math.sin(walk)*.62;
  limbs.armL.rotation.x=-Math.sin(walk)*.35;limbs.armR.rotation.x=Math.sin(walk)*.35;
  a.mesh.position.x=THREE.MathUtils.clamp(a.mesh.position.x,-72,72);a.mesh.position.z=THREE.MathUtils.clamp(a.mesh.position.z,-72,72);
 }
 function aimCamera(){
- if(gameMode==='custom'&&player2){
+ if(gameMode===&#x27;custom&#x27;&amp;&amp;player2){
    const mid=player1.mesh.position.clone().add(player2.mesh.position).multiplyScalar(.5);camera.position.lerp(mid.clone().add(new THREE.Vector3(0,28,35)),.06);camera.lookAt(mid);
  }else{
    const p=player1.mesh.position;const desired=p.clone().add(new THREE.Vector3(0,7,11).applyAxisAngle(new THREE.Vector3(0,1,0),player1.mesh.rotation.y));camera.position.lerp(desired,.12);camera.lookAt(p.clone().add(new THREE.Vector3(0,1.2,0)));
@@ -220,96 +243,110 @@ function aimCamera(){
 }
 function addWall(a){
  const wall=new THREE.Mesh(new THREE.BoxGeometry(4.2,2.7,.35),new THREE.MeshStandardMaterial({color:0x39cce8,transparent:true,opacity:.82,roughness:.25,metalness:.15}));
- const d=a.dir.clone();if(d.lengthSq()<.01)d.set(0,0,1);wall.position.copy(a.mesh.position).addScaledVector(d,3);wall.position.y=1.35;wall.rotation.y=a.mesh.rotation.y;scene.add(wall);walls.push({mesh:wall,life:14});
+ const d=a.dir.clone();if(d.lengthSq()&lt;.01)d.set(0,0,1);wall.position.copy(a.mesh.position).addScaledVector(d,3);wall.position.y=1.35;wall.rotation.y=a.mesh.rotation.y;scene.add(wall);walls.push({mesh:wall,life:14});
 }
 function useSkill(){
- if(!skills.includes('alok')||skillCooldown>0||!running)return;
- p1HP=Math.min(100,p1HP+24);boostTimer=5;skillCooldown=24;$('message').textContent='SKILL AKTIF';setTimeout(()=>$('message').textContent='',900);updateHUD();
+ if(!skills.includes(&#x27;alok&#x27;)||skillCooldown&gt;0||!running)return;
+ p1HP=Math.min(100,p1HP+24);boostTimer=5;skillCooldown=24;$(&#x27;message&#x27;).textContent=&#x27;SKILL AKTIF&#x27;;setTimeout(()=&gt;$(&#x27;message&#x27;).textContent=&#x27;&#x27;,900);updateHUD();
 }
 function fire(a,target){
- if(!a||!target||!a.alive||!target.alive||a.cool>0)return;
- a.cool=.55;const d=target.mesh.position.clone().sub(a.mesh.position);const dist=d.length();if(dist>26)return;
+ if(!a||!target||!a.alive||!target.alive||a.cool&gt;0)return;
+ a.cool=.55;const d=target.mesh.position.clone().sub(a.mesh.position);const dist=d.length();if(dist&gt;26)return;
  d.normalize();const forward=new THREE.Vector3(0,0,1).applyQuaternion(a.mesh.quaternion);
- if(forward.dot(d)<-.15 && a.isHuman)return;
+ if(forward.dot(d)&lt;-.15 &amp;&amp; a.isHuman)return;
  const dot=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshBasicMaterial({color:0xffd66b}));dot.position.copy(a.mesh.position).add(new THREE.Vector3(0,1.45,0)).addScaledVector(d,1.1);scene.add(dot);
  const start=dot.position.clone(),end=target.mesh.position.clone().add(new THREE.Vector3(0,1.1,0));let t=0;
- function travel(){if(!scene)return;t+=.14;dot.position.lerpVectors(start,end,Math.min(1,t));if(t>=1){scene.remove(dot);target.hp-=a.isHuman&&skills.includes('hayato')&&p1HP<40?32:24;if(target===player2)p2HP=target.hp;if(target===player1)p1HP=target.hp;if(target.hp<=0){target.alive=false;scene.remove(target.mesh);if(a===player1){score1++;if(gameMode==='br'){$('message').textContent='BOT TERSINGKIR';setTimeout(()=>$('message').textContent='',700);} }else{score2++;}if(gameMode==='custom'||gameMode==='cs')finishRound();else if(bots.every(b=>!b.alive))finishGame(true);}updateHUD();}else requestAnimationFrame(travel);}
+ function travel(){if(!scene)return;t+=.14;dot.position.lerpVectors(start,end,Math.min(1,t));if(t&gt;=1){scene.remove(dot);target.hp-=a.isHuman&amp;&amp;skills.includes(&#x27;hayato&#x27;)&amp;&amp;p1HP&lt;40?32:24;if(target===player2)p2HP=target.hp;if(target===player1)p1HP=target.hp;if(target.hp&lt;=0){target.alive=false;scene.remove(target.mesh);if(a===player1){score1++;if(gameMode===&#x27;br&#x27;){$(&#x27;message&#x27;).textContent=&#x27;BOT TERSINGKIR&#x27;;setTimeout(()=&gt;$(&#x27;message&#x27;).textContent=&#x27;&#x27;,700);} }else{score2++;}if(gameMode===&#x27;custom&#x27;||gameMode===&#x27;cs&#x27;)finishRound();else if(bots.every(b=&gt;!b.alive))finishGame(true);}updateHUD();}else requestAnimationFrame(travel);}
  travel();
 }
 function nearestEnemy(a){
- const all=[...(player2?[player2]:[]),...bots].filter(b=>b.alive&&b!==a&&(!a.team||!b.team||a.team!==b.team));
- all.sort((x,y)=>x.mesh.position.distanceToSquared(a.mesh.position)-y.mesh.position.distanceToSquared(a.mesh.position));return all[0]||null;
+ const all=[...(player2?[player2]:[]),...bots].filter(b=&gt;b.alive&amp;&amp;b!==a&amp;&amp;(!a.team||!b.team||a.team!==b.team));
+ all.sort((x,y)=&gt;x.mesh.position.distanceToSquared(a.mesh.position)-y.mesh.position.distanceToSquared(a.mesh.position));return all[0]||null;
 }
 function botThink(a,dt){
  if(!a.alive)return;const target=a.team===1?nearestEnemy(a):player1; if(!target||!target.alive)return;
- const d=target.mesh.position.clone().sub(a.mesh.position),dist=d.length();if(dist>8)moveActor(a,d.x/dist,d.z/dist,dt);
- else {a.mesh.rotation.y=Math.atan2(d.x,d.z);if(a.cool<=0){a.cool=1.25;target.hp-=5;if(target===player1)p1HP=target.hp;if(target.hp<=0){target.alive=false;scene.remove(target.mesh);score2++;finishGame(false);}updateHUD();}}
- if(dist<24&&a.cool<=0)fire(a,target);
+ const d=target.mesh.position.clone().sub(a.mesh.position),dist=d.length();if(dist&gt;8)moveActor(a,d.x/dist,d.z/dist,dt);
+ else {a.mesh.rotation.y=Math.atan2(d.x,d.z);if(a.cool&lt;=0){a.cool=1.25;target.hp-=5;if(target===player1)p1HP=target.hp;if(target.hp&lt;=0){target.alive=false;scene.remove(target.mesh);score2++;finishGame(false);}updateHUD();}}
+ if(dist&lt;24&amp;&amp;a.cool&lt;=0)fire(a,target);
 }
 function finishRound(){
- if(gameMode==='custom'){finishGame(score1>=score2);return;}
- if(score1>=3||score2>=3){finishGame(score1>score2);return;}
- round++;p1HP=p2HP=100;player1.hp=100;player1.alive=true;player1.mesh.position.set(0,0,18);player2.hp=100;player2.alive=true;player2.mesh.position.set(0,0,-18);scene.add(player1.mesh,player2.mesh);bots.forEach((b,i)=>{b.hp=100;b.alive=true;b.mesh.position.set((i%4-1.5)*5,0,i<3?13:-20);scene.add(b.mesh);});$('message').textContent='RONDE '+round;setTimeout(()=>$('message').textContent='',900);updateHUD();
+ if(gameMode===&#x27;custom&#x27;){finishGame(score1&gt;=score2);return;}
+ if(score1&gt;=3||score2&gt;=3){finishGame(score1&gt;score2);return;}
+ round++;p1HP=p2HP=100;player1.hp=100;player1.alive=true;player1.mesh.position.set(0,0,18);player2.hp=100;player2.alive=true;player2.mesh.position.set(0,0,-18);scene.add(player1.mesh,player2.mesh);bots.forEach((b,i)=&gt;{b.hp=100;b.alive=true;b.mesh.position.set((i%4-1.5)*5,0,i&lt;3?13:-20);scene.add(b.mesh);});$(&#x27;message&#x27;).textContent=&#x27;RONDE &#x27;+round;setTimeout(()=&gt;$(&#x27;message&#x27;).textContent=&#x27;&#x27;,900);updateHUD();
 }
 function finishGame(win){
- if(!running)return;running=false;$('endTitle').textContent=win?'BOOYAH!':'MATCH SELESAI';$('endText').textContent='Skor akhir '+score1+' - '+score2+'. Mode: '+$('modeLabel').textContent+'.';$('endPanel').style.display='flex';
+ if(!running)return;running=false;$(&#x27;endTitle&#x27;).textContent=win?&#x27;BOOYAH!&#x27;:&#x27;MATCH SELESAI&#x27;;$(&#x27;endText&#x27;).textContent=&#x27;Skor akhir &#x27;+score1+&#x27; - &#x27;+score2+&#x27;. Mode: &#x27;+$(&#x27;modeLabel&#x27;).textContent+&#x27;.&#x27;;$(&#x27;endPanel&#x27;).style.display=&#x27;flex&#x27;;
 }
 function loop(){
- if(!running)return;const dt=Math.min(clock.getDelta(),.05);roundTime+=dt;if(skillCooldown>0)skillCooldown=Math.max(0,skillCooldown-dt);if(boostTimer>0)boostTimer-=dt;
- player1.speed=5.2+(skills.includes('kelly')?.8:0)+(skills.includes('caroline')?.45:0)+(boostTimer>0?1.5:0);
+ if(!running)return;const dt=Math.min(clock.getDelta(),.05);roundTime+=dt;if(skillCooldown&gt;0)skillCooldown=Math.max(0,skillCooldown-dt);if(boostTimer&gt;0)boostTimer-=dt;
+ player1.speed=5.2+(skills.includes(&#x27;kelly&#x27;)?.8:0)+(skills.includes(&#x27;caroline&#x27;)?.45:0)+(boostTimer&gt;0?1.5:0);
  moveActor(player1,stick.x+((keys.a||keys.arrowleft)?-1:0)+((keys.d||keys.arrowright)?1:0),stick.y+((keys.w||keys.arrowup)?-1:0)+((keys.s||keys.arrowdown)?1:0),dt);
- if(gameMode==='custom'&&player2){
+ if(gameMode===&#x27;custom&#x27;&amp;&amp;player2){
    moveActor(player2,((keys.j)?-1:0)+((keys.l)?1:0),((keys.i)?-1:0)+((keys.k)?1:0),dt);
    if(keys.enter)fire(player2,player1);
-   if(keys.shift&&player2.jump<=0){player2.jump=.7;}
+   if(keys.shift&amp;&amp;player2.jump&lt;=0){player2.jump=.7;}
  }
- if(gameMode==='br'){
+ if(gameMode===&#x27;br&#x27;){
    zoneRadius=Math.max(9,65-roundTime*.13);zone.floor.scale.set(zoneRadius,zoneRadius,1);zone.ring.scale.set(zoneRadius,zoneRadius,1);
-   const dist=player1.mesh.position.length();if(dist>zoneRadius){p1HP=Math.max(0,p1HP-dt*3);if(p1HP<=0)finishGame(false);}
+   const dist=player1.mesh.position.length();if(dist&gt;zoneRadius){p1HP=Math.max(0,p1HP-dt*3);if(p1HP&lt;=0)finishGame(false);}
  }
- bots.forEach(b=>botThink(b,dt));
- if(player2&&gameMode==='cs')botThink(player2,dt);
- [player1,player2,...bots].filter(Boolean).forEach(a=>{a.cool=Math.max(0,a.cool-dt);if(a.jump>0){a.jump-=dt;a.mesh.position.y=Math.sin((.7-a.jump)/.7*Math.PI)*1.1;}else a.mesh.position.y=0;});
- walls.forEach((w,i)=>{w.life-=dt;if(w.life<=0){scene.remove(w.mesh);walls.splice(i,1);}});
+ bots.forEach(b=&gt;botThink(b,dt));
+ if(player2&amp;&amp;gameMode===&#x27;cs&#x27;)botThink(player2,dt);
+ [player1,player2,...bots].filter(Boolean).forEach(a=&gt;{a.cool=Math.max(0,a.cool-dt);if(a.jump&gt;0){a.jump-=dt;a.mesh.position.y=Math.sin((.7-a.jump)/.7*Math.PI)*1.1;}else a.mesh.position.y=0;});
+ walls.forEach((w,i)=&gt;{w.life-=dt;if(w.life&lt;=0){scene.remove(w.mesh);walls.splice(i,1);}});
  aimCamera();renderer.render(scene,camera);updateHUD();raf=requestAnimationFrame(loop);
 }
 function showLobby(){
- clearWorld();$('hud').style.display='none';$('touchUI').style.display='none';$('gameButtons').style.display='none';$('endPanel').style.display='none';$('lobby').classList.add('active');$('message').textContent='';
+ clearWorld();$(&#x27;hud&#x27;).style.display=&#x27;none&#x27;;$(&#x27;touchUI&#x27;).style.display=&#x27;none&#x27;;$(&#x27;gameButtons&#x27;).style.display=&#x27;none&#x27;;$(&#x27;endPanel&#x27;).style.display=&#x27;none&#x27;;$(&#x27;lobby&#x27;).classList.add(&#x27;active&#x27;);$(&#x27;message&#x27;).textContent=&#x27;&#x27;;
  if(!scene)buildPreview();
 }
 function buildPreview(){
- clearWorld();gameMode='custom';setupWorld();previewAvatar=makeCharacter(colors[skin]);previewAvatar.position.set(0,0,0);scene.add(previewAvatar);
+ clearWorld();gameMode=&#x27;custom&#x27;;setupWorld();previewAvatar=makeCharacter(colors[skin]);previewAvatar.position.set(0,0,0);scene.add(previewAvatar);
  camera.position.set(0,3.2,7.5);camera.lookAt(0,1.1,0);renderer.render(scene,camera);
 }
-function animatePreview(){if(!$('lobby').classList.contains('active')||!scene)return; if(previewAvatar){previewAvatar.rotation.y=previewAngle;previewAvatar.userData.walk+=.018;const l=previewAvatar.userData.limbs;l.legL.rotation.x=Math.sin(previewAvatar.userData.walk)*.08;l.legR.rotation.x=-Math.sin(previewAvatar.userData.walk)*.08;}renderer.render(scene,camera);requestAnimationFrame(animatePreview);}
+function animatePreview(){if(!$(&#x27;lobby&#x27;).classList.contains(&#x27;active&#x27;)||!scene)return; if(previewAvatar){previewAvatar.rotation.y=previewAngle;previewAvatar.userData.walk+=.018;const l=previewAvatar.userData.limbs;l.legL.rotation.x=Math.sin(previewAvatar.userData.walk)*.08;l.legR.rotation.x=-Math.sin(previewAvatar.userData.walk)*.08;}renderer.render(scene,camera);requestAnimationFrame(animatePreview);}
 function refreshPreview(){if(!scene||running)return;buildPreview();animatePreview();}
 function bindUI(){
- document.querySelectorAll('[data-skin]').forEach(el=>el.onclick=()=>{document.querySelectorAll('[data-skin]').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');skin=+el.dataset.skin;refreshPreview();});
- document.querySelectorAll('[data-skill]').forEach(el=>el.onclick=()=>{const s=el.dataset.skill;if(skills.includes(s)){skills=skills.filter(x=>x!==s);el.classList.remove('selected');}else if(skills.length<3){skills.push(s);el.classList.add('selected');}});
- document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');const m=el.dataset.mode;$('modeDescription').textContent=m==='custom'?'BY ONE lokal: Pemain 1 memakai kontrol layar/keyboard, Pemain 2 memakai IJKL + Enter.':m==='br'?'BATTLE ROYALE: bertahan dari 12 bot dan hindari zona yang terus mengecil.':'CLASH SQUAD: tim biru melawan tim merah dalam beberapa ronde.';});
- $('startBtn').onclick=startGame;$('saveBtn').onclick=()=>{localStorage.setItem('dapfire-settings',JSON.stringify({skin,skills}));$('saveBtn').textContent='TERSIMPAN ✓';setTimeout(()=>$('saveBtn').textContent='SIMPAN',1200);};
- $('backBtn').onclick=showLobby;$('lobbyBtn').onclick=showLobby;$('againBtn').onclick=startGame;
- $('fireBtn').onpointerdown=e=>{e.preventDefault();if(gameMode==='custom'&&player2)fire(player1,player2);else fire(player1,nearestEnemy(player1));};
- $('wallBtn').onclick=()=>{if(running)addWall(player1);};$('skillBtn').onclick=useSkill;$('jumpBtn').onclick=()=>{if(player1&&player1.jump<=0)player1.jump=.7;};
- const stickEl=$('stick'),knob=$('knob');
- stickEl.onpointerdown=e=>{stickEl.setPointerCapture(e.pointerId);dragging=true;updateStick(e);};
- stickEl.onpointermove=e=>{if(dragging)updateStick(e);};
- stickEl.onpointerup=stickEl.onpointercancel=()=>{dragging=false;stick={x:0,y:0};knob.style.left='34px';knob.style.top='34px';};
- function updateStick(e){const r=stickEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),k=Math.min(1,48/(len||1));stick={x:dx*k/48,y:dy*k/48};knob.style.left=(34+dx*k)+'px';knob.style.top=(34+dy*k)+'px';}
- canvas.addEventListener('pointerdown',e=>{if($('lobby').classList.contains('active')){dragging=true;lastX=e.clientX;}});
- canvas.addEventListener('pointermove',e=>{if(dragging&&$('lobby').classList.contains('active')){previewAngle+=(e.clientX-lastX)*.012;lastX=e.clientX;}});
- canvas.addEventListener('pointerup',()=>dragging=false);
- window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();if(player1&&player1.jump<=0)player1.jump=.7;}if(e.key.toLowerCase()==='f'){if(gameMode==='custom'&&player2)fire(player1,player2);else if(player1)fire(player1,nearestEnemy(player1));}if(e.key.toLowerCase()==='g'&&player1)addWall(player1);});
- window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
- window.addEventListener('resize',()=>{if(!renderer||!camera)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);$('touchUI').style.display=running&&innerWidth<=760?'flex':'none';});
- $('settingsBtn').onclick=()=>alert('DAP FIRE • Grafik 3D aktif • Mode offline lokal • Kontrol: WASD, F tembak, G wall, Spasi lompat. BY ONE pemain 2: IJKL + Enter.');
+ document.querySelectorAll(&#x27;[data-skin]&#x27;).forEach(el=&gt;el.onclick=()=&gt;{document.querySelectorAll(&#x27;[data-skin]&#x27;).forEach(x=&gt;x.classList.remove(&#x27;selected&#x27;));el.classList.add(&#x27;selected&#x27;);skin=+el.dataset.skin;refreshPreview();});
+ document.querySelectorAll(&#x27;[data-skill]&#x27;).forEach(el=&gt;el.onclick=()=&gt;{const s=el.dataset.skill;if(skills.includes(s)){skills=skills.filter(x=&gt;x!==s);el.classList.remove(&#x27;selected&#x27;);}else if(skills.length&lt;3){skills.push(s);el.classList.add(&#x27;selected&#x27;);}});
+ document.querySelectorAll(&#x27;[data-mode]&#x27;).forEach(el=&gt;el.onclick=()=&gt;{document.querySelectorAll(&#x27;[data-mode]&#x27;).forEach(x=&gt;x.classList.remove(&#x27;selected&#x27;));el.classList.add(&#x27;selected&#x27;);const m=el.dataset.mode;$(&#x27;modeDescription&#x27;).textContent=m===&#x27;custom&#x27;?&#x27;BY ONE lokal: Pemain 1 memakai kontrol layar/keyboard, Pemain 2 memakai IJKL + Enter.&#x27;:m===&#x27;br&#x27;?&#x27;BATTLE ROYALE: bertahan dari 12 bot dan hindari zona yang terus mengecil.&#x27;:&#x27;CLASH SQUAD: tim biru melawan tim merah dalam beberapa ronde.&#x27;;});
+ $(&#x27;startBtn&#x27;).onclick=startGame;$(&#x27;saveBtn&#x27;).onclick=()=&gt;{localStorage.setItem(&#x27;dapfire-settings&#x27;,JSON.stringify({skin,skills}));$(&#x27;saveBtn&#x27;).textContent=&#x27;TERSIMPAN ✓&#x27;;setTimeout(()=&gt;$(&#x27;saveBtn&#x27;).textContent=&#x27;SIMPAN&#x27;,1200);};
+ $(&#x27;backBtn&#x27;).onclick=showLobby;$(&#x27;lobbyBtn&#x27;).onclick=showLobby;$(&#x27;againBtn&#x27;).onclick=startGame;
+ $(&#x27;fireBtn&#x27;).onpointerdown=e=&gt;{e.preventDefault();if(gameMode===&#x27;custom&#x27;&amp;&amp;player2)fire(player1,player2);else fire(player1,nearestEnemy(player1));};
+ $(&#x27;wallBtn&#x27;).onclick=()=&gt;{if(running)addWall(player1);};$(&#x27;skillBtn&#x27;).onclick=useSkill;$(&#x27;jumpBtn&#x27;).onclick=()=&gt;{if(player1&amp;&amp;player1.jump&lt;=0)player1.jump=.7;};
+ const stickEl=$(&#x27;stick&#x27;),knob=$(&#x27;knob&#x27;);
+ stickEl.onpointerdown=e=&gt;{stickEl.setPointerCapture(e.pointerId);dragging=true;updateStick(e);};
+ stickEl.onpointermove=e=&gt;{if(dragging)updateStick(e);};
+ stickEl.onpointerup=stickEl.onpointercancel=()=&gt;{dragging=false;stick={x:0,y:0};knob.style.left=&#x27;34px&#x27;;knob.style.top=&#x27;34px&#x27;;};
+ function updateStick(e){const r=stickEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),k=Math.min(1,48/(len||1));stick={x:dx*k/48,y:dy*k/48};knob.style.left=(34+dx*k)+&#x27;px&#x27;;knob.style.top=(34+dy*k)+&#x27;px&#x27;;}
+ canvas.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if($(&#x27;lobby&#x27;).classList.contains(&#x27;active&#x27;)){dragging=true;lastX=e.clientX;}});
+ canvas.addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(dragging&amp;&amp;$(&#x27;lobby&#x27;).classList.contains(&#x27;active&#x27;)){previewAngle+=(e.clientX-lastX)*.012;lastX=e.clientX;}});
+ canvas.addEventListener(&#x27;pointerup&#x27;,()=&gt;dragging=false);
+ window.addEventListener(&#x27;keydown&#x27;,e=&gt;{keys[e.key.toLowerCase()]=true;if(e.key===&#x27; &#x27;){e.preventDefault();if(player1&amp;&amp;player1.jump&lt;=0)player1.jump=.7;}if(e.key.toLowerCase()===&#x27;f&#x27;){if(gameMode===&#x27;custom&#x27;&amp;&amp;player2)fire(player1,player2);else if(player1)fire(player1,nearestEnemy(player1));}if(e.key.toLowerCase()===&#x27;g&#x27;&amp;&amp;player1)addWall(player1);});
+ window.addEventListener(&#x27;keyup&#x27;,e=&gt;keys[e.key.toLowerCase()]=false);
+ window.addEventListener(&#x27;resize&#x27;,()=&gt;{if(!renderer||!camera)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);$(&#x27;touchUI&#x27;).style.display=running&amp;&amp;innerWidth&lt;=760?&#x27;flex&#x27;:&#x27;none&#x27;;});
+ $(&#x27;settingsBtn&#x27;).onclick=()=&gt;alert(&#x27;DAP FIRE • Grafik 3D aktif • Mode offline lokal • Kontrol: WASD, F tembak, G wall, Spasi lompat. BY ONE pemain 2: IJKL + Enter.&#x27;);
 }
 function boot(){
  bindUI();
- let progress=0;const timer=setInterval(()=>{progress=Math.min(100,progress+Math.floor(7+Math.random()*13));$('loadFill').style.width=progress+'%';$('loadLabel').textContent='Menyiapkan dunia 3D… '+progress+'%';if(progress>=100){clearInterval(timer);try{buildPreview();$('loading').classList.remove('active');$('lobby').classList.add('active');animatePreview();}catch(err){$('loadLabel').textContent='Gagal memulai: '+err.message;}}},130);
- const saved=localStorage.getItem('dapfire-settings');if(saved){try{const s=JSON.parse(saved);skin=s.skin||0;skills=Array.isArray(s.skills)?s.skills:['alok','kelly'];document.querySelectorAll('[data-skin]').forEach(e=>e.classList.toggle('selected',+e.dataset.skin===skin));document.querySelectorAll('[data-skill]').forEach(e=>e.classList.toggle('selected',skills.includes(e.dataset.skill)));}catch(e){}}
+ let progress=0;const timer=setInterval(()=&gt;{progress=Math.min(100,progress+Math.floor(7+Math.random()*13));$(&#x27;loadFill&#x27;).style.width=progress+&#x27;%&#x27;;$(&#x27;loadLabel&#x27;).textContent=&#x27;Menyiapkan dunia 3D… &#x27;+progress+&#x27;%&#x27;;if(progress&gt;=100){clearInterval(timer);try{buildPreview();$(&#x27;loading&#x27;).classList.remove(&#x27;active&#x27;);$(&#x27;lobby&#x27;).classList.add(&#x27;active&#x27;);animatePreview();}catch(err){$(&#x27;loadLabel&#x27;).textContent=&#x27;Gagal memulai: &#x27;+err.message;}}},130);
+ const saved=localStorage.getItem(&#x27;dapfire-settings&#x27;);if(saved){try{const s=JSON.parse(saved);skin=s.skin||0;skills=Array.isArray(s.skills)?s.skills:[&#x27;alok&#x27;,&#x27;kelly&#x27;];document.querySelectorAll(&#x27;[data-skin]&#x27;).forEach(e=&gt;e.classList.toggle(&#x27;selected&#x27;,+e.dataset.skin===skin));document.querySelectorAll(&#x27;[data-skill]&#x27;).forEach(e=&gt;e.classList.toggle(&#x27;selected&#x27;,skills.includes(e.dataset.skill)));}catch(e){}}
 }
 boot();
 })();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</textarea>
+</main>
+<script>
+const code=document.getElementById('code');
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code.value);document.getElementById('status').textContent='Kode berhasil disalin. Tinggal tempel (Paste).';}
+  catch(e){code.focus();code.select();document.execCommand('copy');document.getElementById('status').textContent='Jika belum tersalin, tekan lama pada teks lalu pilih Salin.';}
+};
+document.getElementById('download').onclick=()=>{
+  const blob=new Blob([code.value],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();URL.revokeObjectURL(a.href);
+};
 </script>
-</body></html>
+</body>
+</html>
